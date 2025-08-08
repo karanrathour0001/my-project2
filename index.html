@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Banking UI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f1f1f1;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 320px;
+      width: 100%;
+    }
+    .balance {
+      font-size: 32px;
+      color: #28a745;
+      margin-bottom: 20px;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+    }
+    .btn.deposit {
+      background-color: #28a745;
+    }
+    .btn.withdraw {
+      background-color: #dc3545;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="balance" id="balance">$0</div>
+
+    <input type="number" id="amount" placeholder="Enter amount" min="1">
+    
+    <button class="btn deposit" onclick="deposit()">Deposit</button>
+    <button class="btn withdraw" onclick="withdraw()">Withdraw</button>
+
+    <div class="error" id="error"></div>
+  </div>
+
+  <script>
+    let balance = 0;
+
+    function updateBalance() {
+      document.getElementById("balance").textContent = $${balance};
+    }
+
+    function showError(message) {
+      document.getElementById("error").textContent = message;
+    }
+
+    function clearError() {
+      document.getElementById("error").textContent = "";
+    }
+
+    function getAmount() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      return isNaN(amount) || amount <= 0 ? null : amount;
+    }
+
+    function deposit() {
+      const amount = getAmount();
+      if (amount === null) {
+        showError("Enter a valid amount to deposit.");
+        return;
+      }
+      balance += amount;
+      updateBalance();
+      clearError();
+    }
+
+    function withdraw() {
+      const amount = getAmount();
+      if (amount === null) {
+        showError("Enter a valid amount to withdraw.");
+        return;
+      }
+      if (amount > balance) {
+        showError("Insufficient balance.");
+        return;
+      }
+      balance -= amount;
+      updateBalance();
+      clearError();
+    }
+  </script>
+
+</body>
+</html>
